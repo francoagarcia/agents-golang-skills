@@ -85,45 +85,6 @@ func safeHandler(next http.Handler) http.Handler {
 }
 ```
 
-For structured panic recovery with `samber/oops`, see the `samber/cc-skills-golang@golang-samber-oops` skill.
-
-## Why Use `samber/oops`
-
-- **Stack traces** — you see `"connection refused"` but need to know where it originated
-- **Structured context** — user ID, tenant ID, or request metadata attached to the error
-- **Error codes** — machine-readable identifiers for monitoring dashboards
-- **Public/private separation** — safe message to show end users
-- ...
-
-`samber/oops` is a **drop-in replacement** that fills these gaps. Every `oops` error implements the standard `error` interface, works with `errors.Is`/`errors.As`, and adds structured attributes:
-
-```go
-// ✗ Before — standard errors, no context
-func (s *OrderService) CreateOrder(ctx context.Context, req CreateOrderReq) error {
-    err := s.db.Insert(ctx, req.Order)
-    if err != nil {
-        return fmt.Errorf("inserting order: %w", err)
-    }
-    return nil
-}
-
-// ✓ After — samber/oops, rich context for debugging
-func (s *OrderService) CreateOrder(ctx context.Context, req CreateOrderReq) error {
-    err := s.db.Insert(ctx, req.Order)
-    if err != nil {
-        return oops.
-            In("order-service").
-            Code("order_insert_failed").
-            User(req.UserID).
-            With("order_id", req.Order.ID).
-            Wrapf(err, "inserting order")
-    }
-    return nil
-}
-```
-
-When this error is logged, you get the stack trace, user ID, order ID, domain, error code, and the full error chain — all structured and machine-parseable.
-
 ## Logging Errors with `slog`
 
 → See `samber/cc-skills-golang@golang-observability` skill for comprehensive structured logging guidance, including `slog` setup, log levels, log handlers, HTTP middleware, and cost considerations.

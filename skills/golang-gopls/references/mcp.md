@@ -3,7 +3,7 @@
 ## Table of contents
 
 - [Starting the server](#starting-the-server)
-- [Registering with Claude Code](#registering-with-claude-code)
+- [Registering with your agent](#registering-with-your-agent)
 - [MCP tools](#mcp-tools)
 - [The native `LSP` tool](#the-native-lsp-tool)
 - [What the MCP server can and cannot do](#what-the-mcp-server-can-and-cannot-do)
@@ -18,7 +18,11 @@ gopls mcp
 
 Only sees files as they exist **on disk** — an edit made through a different tool but not yet saved is invisible to it. This is the right mode for an agent-only workflow with no attached editor.
 
-## Registering with Claude Code
+## Registering with your agent
+
+`gopls mcp` is a standard MCP stdio server, so any MCP-capable agent can run it. Register the command `gopls mcp` over stdio in your agent's MCP configuration.
+
+For Claude Code specifically:
 
 ```bash
 claude mcp add gopls -- gopls mcp
@@ -43,13 +47,13 @@ See [SKILL.md](../SKILL.md#efficient-workflows) for the Read/Edit workflow order
 
 ## The native `LSP` tool
 
-Claude Code's built-in editor-style integration — a different mechanism from the MCP server above, worth wiring in addition to it, not instead of it.
+The editor-style integration some agents build in directly — a different mechanism from the MCP server above, worth wiring in addition to it, not instead of it.
 
 **Enabling it:**
 
-1. Set the environment variable `ENABLE_LSP_TOOL=1` (off by default).
+1. Turn on your agent's LSP integration — often off by default, and named differently per agent (in Claude Code it is the `LSP` tool, gated behind `ENABLE_LSP_TOOL=1`).
 2. Install `gopls` (`go install golang.org/x/tools/gopls@latest`).
-3. Install the official `gopls-lsp@claude-plugins-official` marketplace plugin to wire `gopls` as the Go language server backing the tool.
+3. Wire `gopls` as the Go language server backing that integration — for Claude Code, via the `gopls-lsp@claude-plugins-official` marketplace plugin.
 
 **Operations**, all keyed by `line`/`character` rather than name/path:
 

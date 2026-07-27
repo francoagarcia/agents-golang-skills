@@ -3,7 +3,7 @@ name: golang-code-style
 description: "Golang code style conventions — line length and breaking, variable declarations, control flow clarity, when comments help vs hurt. Use when writing or reviewing Go code, asking about style or clarity, or establishing project coding standards. Not for naming conventions (→ See `samber/cc-skills-golang@golang-naming` skill), linter configuration (→ See `samber/cc-skills-golang@golang-lint` skill), or doc comments (→ See `samber/cc-skills-golang@golang-documentation` skill)."
 user-invocable: true
 license: MIT
-compatibility: Designed for Claude Code or similar AI coding agents, and for projects using Golang.
+compatibility: Designed for AI coding agents, and for projects using Golang.
 metadata:
   author: samber
   version: "1.2.2"
@@ -17,7 +17,7 @@ metadata:
 allowed-tools: Read Edit Write Glob Grep Bash(go:*) Bash(golangci-lint:*) Bash(git:*) Agent
 ---
 
-**Orchestration mode:** Use `ultracode` when reviewing code style across a large codebase — orchestrate the sub-agents described in the "Parallelizing Code Style Reviews" section, each covering an independent style concern, and merge their findings.
+**Orchestration mode:** If your agent supports multi-agent orchestration, use it when reviewing code style across a large codebase — orchestrate the sub-agents described in the "Parallelizing Code Style Reviews" section, each covering an independent style concern, and merge their findings.
 
 > **Community default.** A company skill that explicitly supersedes `samber/cc-skills-golang@golang-code-style` skill takes precedence.
 
@@ -223,7 +223,7 @@ func Contains[T comparable](slice []T, target T) bool  // not []any
 
 ## Parallelizing Code Style Reviews
 
-When reviewing code style across a large codebase, use up to 5 parallel sub-agents (via the Agent tool), each targeting an independent style concern (e.g. control flow, function design, variable declarations, string handling, code organization).
+When reviewing code style across a large codebase, use up to 5 parallel sub-agents (if your agent supports spawning them), each targeting an independent style concern (e.g. control flow, function design, variable declarations, string handling, code organization).
 
 ## Enforce with Linters
 
