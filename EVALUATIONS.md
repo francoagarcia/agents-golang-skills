@@ -9,6 +9,14 @@
 
 # Evaluations
 
+> [!NOTE]
+> **Fork note.** This file is upstream's benchmark record, kept verbatim. It still
+> contains rows and sections for the 12 skills this fork removed (the seven
+> `golang-samber-*`, `golang-google-wire`, `golang-graphql`, `golang-swagger`,
+> `golang-spf13-viper`, `golang-uber-dig`). Those are real measurements from upstream's
+> runs, so deleting them would misrepresent the study — but they do not describe skills
+> present in this repository. See the fork note in `README.md`.
+
 ## Summary
 
 | Skill                           | Version | Assertions | With Skill | Without Skill | Delta     | Uplift    | Concern                     |

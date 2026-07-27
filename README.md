@@ -1,5 +1,30 @@
 # Agent Skills for production-ready Golang projects
 
+<!-- prettier-ignore-start -->
+
+> [!NOTE]
+> **This is a fork of [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang),
+> trimmed for a specific stack.** It differs from upstream in three ways:
+>
+> 1. **34 of 46 skills.** The 12 covering libraries this stack doesn't use are removed:
+>    all seven `golang-samber-*`, plus `golang-google-wire`, `golang-graphql`,
+>    `golang-swagger`, `golang-spf13-viper`, and `golang-uber-dig`. Cross-references to
+>    them were rewritten rather than left dangling.
+> 2. **Agent-agnostic prose.** Claude Code-specific assumptions (the `ultracode`
+>    orchestration keyword, `ENABLE_LSP_TOOL`, `AskUserQuestion`/`Agent` tool names,
+>    `CLAUDE.md`-first config precedence) are generalised, so the skills work with any
+>    Agent Skills-compatible tool. Where an agent-specific command is genuinely useful
+>    it is kept but labelled as an example.
+> 3. **No CI.** All GitHub Actions workflows and the Dependabot config are removed, and
+>    Actions is disabled at the repository level.
+>
+> `EVALUATIONS.md` is upstream's benchmark record and is left unmodified — its rows for
+> removed skills are historical measurements, not claims about this fork's contents.
+>
+> Upstream is the place to contribute; changes here are stack-specific pruning.
+
+<!-- prettier-ignore-end -->
+
 AI agent skills are reusable instruction sets that extend your coding assistant with domain-specific expertise, loaded on demand so they don't bloat your context. This repository covers **Go-specific** skills only (language, testing, security, observability, etc.); for dev workflow skills (git conventions, CI/CD, PR reviews) you'll want to add a separate skills plugin.
 
 For generic skills, please visit [cc-skills](https://github.com/samber/cc-skills).
@@ -223,21 +248,9 @@ These skills are designed as **atomic, cross-referencing units**. A skill may re
 
 | Skill | Flags | Error rate gap | Description (tok) | SKILL.md (tok) | Directory (tok) |
 | --- | --- | --- | --- | --- | --- |
-| ✅ `golang-google-wire` | ⚡ | -16% | 122 | 2,661 | 7,391 |
-| ✅ `golang-graphql` |  | -16% | 76 | 3,061 | 7,932 |
 | ✅ `golang-grpc` | ⚡ | -41% | 70 | 2,332 | 5,148 |
 | ✅ `golang-spf13-cobra` | ⚡ | — | 176 | 2,571 | 7,342 |
-| ✅ `golang-spf13-viper` | ⚡ | — | 170 | 2,542 | 7,089 |
-| ✅ `golang-swagger` | ⚡ | — | 144 | 2,333 | 3,338 |
-| ✅ `golang-uber-dig` | ⚡ | -10% | 107 | 2,576 | 6,248 |
 | ✅ `golang-uber-fx` | ⚡ | -5% | 118 | 2,816 | 7,051 |
-| ✅ `golang-samber-do` | ⚡ | -81% | 71 | 1,877 | 3,392 |
-| ✅ `golang-samber-hot` | ⚡ | -54% | 119 | 1,977 | 7,407 |
-| ✅ `golang-samber-lo` | ⚡ | -40% | 167 | 2,601 | 10,279 |
-| ✅ `golang-samber-mo` | ⚡ 🧠 | -48% | 82 | 2,943 | 11,358 |
-| ✅ `golang-samber-oops` | ⚡ | -59% | 70 | 2,535 | 2,847 |
-| ✅ `golang-samber-ro` | ⚡ 🧠 | -50% | 154 | 2,952 | 11,168 |
-| ✅ `golang-samber-slog` | ⚡ | -19% | 119 | 3,111 | 9,833 |
 | ❌ `golang-temporal` |  | — | 0 | 0 | 0 |
 | ✅ `golang-stretchr-testify` | ⚡ | -47% | 92 | 1,849 | 2,668 |
 
@@ -377,27 +390,11 @@ Resources to stay current with Go. Official channels, community hubs, key people
 
 ### APIs
 
-#### `golang-graphql`
-
-GraphQL API development in Go using gqlgen/graphql-go. Schema definition, resolvers, subscriptions, dataloader, and federation.
-
 #### `golang-grpc`
 
 gRPC in Go. Protobuf organization, service definitions, streaming, interceptors, error codes, and code generation workflow.
 
-#### `golang-swagger`
-
-OpenAPI/Swagger docs with swaggo/swag. Annotation comments, code generation, framework integrations (gin, echo, fiber, chi), security definitions.
-
 ### Dependency Injection
-
-#### `golang-google-wire`
-
-Compile-time dependency injection with google/wire. Provider sets, injector generation, wire.Build, and structured DI patterns.
-
-#### `golang-uber-dig`
-
-Reflection-based DI with uber-go/dig. Provide/Invoke, dig.In/dig.Out, named values, value groups, optional dependencies, and Decorate.
 
 #### `golang-uber-fx`
 
@@ -408,40 +405,6 @@ Application framework with uber-go/fx. fx.New, fx.Provide/Invoke, fx.Module, lif
 #### `golang-spf13-cobra`
 
 CLI command trees with spf13/cobra. Command hierarchy, RunE hooks, flag management, shell completion, usage templates, and testing with SetArgs.
-
-#### `golang-spf13-viper`
-
-Layered configuration with spf13/viper. Flag > env > file > KV > default precedence, BindPFlag, hot reload, test isolation, and remote KV integration.
-
-### samber/\*
-
-#### `golang-samber-do`
-
-Dependency injection with samber/do. Type-safe service containers, lifecycle management, scopes, health checks, and graceful shutdown.
-
-#### `golang-samber-hot`
-
-In-memory caching with samber/hot. 9 eviction algorithms (LRU, LFU, TinyLFU, W-TinyLFU, S3FIFO, ARC, SIEVE...), TTL, loaders, sharding, stale-while-revalidate, Prometheus metrics.
-
-#### `golang-samber-lo`
-
-Functional programming helpers with samber/lo. 500+ type-safe generic functions for slices, maps, channels, strings. Immutable (lo), parallel (lop), mutable (lom), iterators (loi), SIMD.
-
-#### `golang-samber-mo`
-
-Monadic types with samber/mo. Option, Result, Either, Future, IO, Task, State for type-safe nullable values, error handling, and functional composition.
-
-#### `golang-samber-oops`
-
-Structured error handling with samber/oops. Error builders, stack traces, error codes, context attributes, public vs developer messages, panic recovery, and APM integration.
-
-#### `golang-samber-ro`
-
-Reactive streams with samber/ro. 150+ type-safe operators, cold/hot observables, 5 subject types, 40+ plugins, automatic backpressure, and Go context integration.
-
-#### `golang-samber-slog`
-
-Structured logging pipeline with samber/slog-\*\*\*\* packages. Multi-handler routing (slog-multi), sampling, formatting, HTTP middleware, and 20+ backend sinks.
 
 ### Testing
 
